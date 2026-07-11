@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmpregaJá — Encontre a vaga ideal para sua carreira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   EmpregaJá — Design tokens
+   Azul   #2563EB  (confiança / ações primárias)
+   Verde  #22C55E  (sucesso / remoto)
+   Branco #FFFFFF  (limpeza)
+   Grafite #1F2937 (textos / seções escuras)
+   ========================================================= */
+
+:root {
+  --azul: #2563EB;
+  --azul-escuro: #1D4ED8;
+  --verde: #22C55E;
+  --amarelo: #F59E0B;
+  --branco: #FFFFFF;
+  --cinza-bg: #F5F7FB;
+  --grafite: #1F2937;
+  --grafite-2: #374151;
+  --cinza-linha: #E5E7EB;
+  --erro: #DC2626;
+
+  --fonte-titulo: 'Poppins', sans-serif;
+  --fonte-texto: 'Inter', sans-serif;
+  --fonte-mono: 'JetBrains Mono', monospace;
+
+  --radius: 10px;
+  --sombra: 0 10px 30px rgba(31, 41, 55, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fonte-texto);
+  color: var(--grafite);
+  background: var(--branco);
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container--narrow { max-width: 720px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  color: var(--grafite);
+  line-height: 1.15;
+}
+
+/* =========== Botões =========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--azul-escuro);
+  outline-offset: 2px;
+}
+.btn--primary {
+  background: var(--azul);
+  color: var(--branco);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .28);
+}
+.btn--primary:hover { background: var(--azul-escuro); transform: translateY(-2px); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--azul);
+  border-color: var(--azul);
+}
+.btn--ghost:hover { background: rgba(37, 99, 235, .08); }
+
+.btn--small { padding: 9px 18px; font-size: 0.85rem; }
+.btn--full { width: 100%; margin-top: 8px; }
+
+/* =========== Header =========== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--cinza-linha);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.logo {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--grafite);
+}
+.logo span { color: var(--azul); }
+.logo--footer { color: var(--branco); font-size: 1.3rem; }
+.logo--footer span { color: var(--verde); }
+
+.nav { display: flex; gap: 32px; }
+.nav__link {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--grafite-2);
+  position: relative;
+  padding: 4px 0;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0%; height: 2px;
+  background: var(--azul);
+  transition: width .2s ease;
+}
+.nav__link:hover::after { width: 100%; }
+.nav__link:hover, .nav__link.active { color: var(--azul); }
+.nav__link.active::after { width: 100%; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle span {
+  width: 24px; height: 2px;
+  background: var(--grafite);
+  border-radius: 2px;
+}
+
+/* =========== Hero =========== */
+.hero {
+  background: linear-gradient(180deg, var(--cinza-bg) 0%, var(--branco) 100%);
+  padding: 72px 0 56px;
+}
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--azul);
+  background: rgba(37, 99, 235, .08);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+.hero__text h1 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+.hero__subtitle {
+  font-size: 1.05rem;
+  color: var(--grafite-2);
+  max-width: 46ch;
+  margin-bottom: 28px;
+}
+.hero__actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.hero__panel {
+  background: var(--grafite);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--sombra);
+}
+.ticker__label {
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+  margin-bottom: 16px;
+}
+.ticker__list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.ticker__list li {
+  font-family: var(--fonte-mono);
+  font-size: 0.92rem;
+  color: var(--branco);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(255,255,255,.12);
+}
+.ticker__list li:last-child { border-bottom: none; padding-bottom: 0; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.dot--remoto { background: var(--verde); }
+.dot--hibrido { background: var(--amarelo); }
+.dot--presencial { background: var(--azul); }
+
+/* =========== Sections gerais =========== */
+.section { padding: 72px 0; }
+.section--alt { background: var(--cinza-bg); }
+.section--dark { background: var(--grafite); color: var(--branco); }
+.section--dark h2, .section--dark p { color: var(--branco); }
+
+.section__eyebrow {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--azul);
+  margin-bottom: 10px;
+}
+.section--dark .section__eyebrow { color: var(--verde); }
+.section__title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 36px;
+  max-width: 40ch;
+}
+.section__desc { color: var(--grafite-2); margin-top: -22px; margin-bottom: 32px; }
+
+/* =========== Cards de vagas =========== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.card {
+  background: var(--branco);
+  border: 1px solid var(--cinza-linha);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+.card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.card__top h3 { font-size: 1.05rem; }
+.card__company { font-weight: 600; color: var(--grafite-2); }
+.card__meta { font-size: 0.88rem; color: var(--grafite-2); margin-bottom: 8px; }
+.card .btn { align-self: flex-start; margin-top: auto; }
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.badge--remoto { background: rgba(34, 197, 94, .12); color: #15803D; }
+.badge--hibrido { background: rgba(245, 158, 11, .14); color: #B45309; }
+.badge--presencial { background: rgba(37, 99, 235, .12); color: var(--azul-escuro); }
+
+/* =========== Busca + Tabela =========== */
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  max-width: 560px;
+}
+.search-bar input {
+  flex: 1;
+  padding: 13px 16px;
+  border: 1px solid var(--cinza-linha);
+  border-radius: var(--radius);
+  font-family: var(--fonte-texto);
+  font-size: 0.95rem;
+}
+.search-bar input:focus { outline: 2px solid var(--azul); border-color: var(--azul); }
+
+.table-wrap {
+  background: var(--branco);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.tabela-vagas { width: 100%; border-collapse: collapse; }
+.tabela-vagas thead { background: var(--grafite); }
+.tabela-vagas th {
+  text-align: left;
+  color: var(--branco);
+  font-family: var(--fonte-mono);
+  font-size: 0.76rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 16px 20px;
+}
+.tabela-vagas td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--cinza-linha);
+  font-size: 0.94rem;
+}
+.tabela-vagas tbody tr:last-child td { border-bottom: none; }
+.tabela-vagas tbody tr:hover { background: var(--cinza-bg); }
+.table-empty { text-align: center; padding: 28px; color: var(--grafite-2); }
+
+/* =========== Formulário =========== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field--full { grid-column: 1 / -1; }
+.field label { font-weight: 600; font-size: 0.9rem; color: var(--grafite-2); }
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="file"],
+.field select,
+.field textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--cinza-linha);
+  border-radius: 8px;
+  font-family: var(--fonte-texto);
+  font-size: 0.95rem;
+  background: var(--branco);
+  color: var(--grafite);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+.field.invalid input, .field.invalid select, .field.invalid textarea {
+  border-color: var(--erro);
+}
+.error-msg {
+  font-size: 0.8rem;
+  color: var(--erro);
+  min-height: 1em;
+}
+.field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.field--checkbox input { width: 18px; height: 18px; accent-color: var(--azul); }
+.field--checkbox label { font-weight: 500; }
+.field--checkbox .error-msg { width: 100%; }
+
+.form-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: none;
+}
+.form-feedback.show { display: block; }
+.form-feedback.success { background: rgba(34,197,94,.12); color: #15803D; }
+.form-feedback.error { background: rgba(220,38,38,.1); color: var(--erro); }
+
+/* =========== Diferenciais =========== */
+.diferenciais {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.diferencial {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+}
+.diferencial__icon {
+  display: inline-flex;
+  width: 34px; height: 34px;
+  align-items: center; justify-content: center;
+  background: var(--verde);
+  color: var(--branco);
+  border-radius: 50%;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.diferencial p { font-weight: 600; }
+
+/* =========== Depoimentos =========== */
+.depoimentos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.depoimento {
+  background: var(--cinza-bg);
+  border-left: 4px solid var(--azul);
+  border-radius: 8px;
+  padding: 24px;
+}
+.depoimento p { font-size: 1rem; margin-bottom: 14px; font-style: italic; }
+.depoimento cite { font-weight: 700; font-style: normal; color: var(--azul-escuro); }
+
+/* =========== Rodapé =========== */
+.footer { background: var(--grafite); color: var(--branco); padding: 56px 0 20px; }
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.footer__text { color: #9CA3AF; margin-top: 10px; max-width: 32ch; }
+.footer__col h4 { color: var(--branco); margin-bottom: 14px; font-size: 1rem; }
+.footer__col p { color: #9CA3AF; margin-bottom: 6px; font-size: 0.92rem; }
+.footer__social { display: flex; flex-direction: column; gap: 8px; }
+.footer__social a { color: #9CA3AF; font-size: 0.92rem; }
+.footer__social a:hover { color: var(--verde); }
+.footer__copy {
+  text-align: center;
+  color: #6B7280;
+  font-size: 0.82rem;
+  margin-top: 20px;
+}
+
+/* =========================================================
+   Responsividade
+   ========================================================= */
+@media (max-width: 960px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .diferenciais { grid-template-columns: repeat(2, 1fr); }
+  .depoimentos { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle { display: flex; }
+  .nav {
+    position: absolute;
+    top: 72px; left: 0; right: 0;
+    background: var(--branco);
+    border-bottom: 1px solid var(--cinza-linha);
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .25s ease;
+  }
+  .nav.open { max-height: 320px; }
+  .nav__link { padding: 16px 24px; border-bottom: 1px solid var(--cinza-linha); }
+
+  .cards { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .diferenciais { grid-template-columns: 1fr 1fr; }
+  .footer__inner { grid-template-columns: 1fr; text-align: left; }
+
+  .hero { padding: 48px 0 40px; }
+  .section { padding: 52px 0; }
+}
+
+@media (max-width: 560px) {
+  .table-wrap { overflow-x: auto; }
+  .tabela-vagas { min-width: 560px; }
+  .search-bar { flex-direction: column; }
+  .search-bar .btn { align-self: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="topo">
+  <div class="container header__inner">
+    <a href="#topo" class="logo">Emprega<span>Já</span></a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="#topo" class="nav__link">Início</a>
+      <a href="#vagas" class="nav__link">Vagas</a>
+      <a href="#empresas" class="nav__link">Empresas</a>
+      <a href="#cadastro" class="nav__link">Cadastrar Currículo</a>
+      <a href="#contato" class="nav__link">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="eyebrow">+ 5.000 vagas ativas agora</p>
+      <h1>Encontre a vaga ideal<br>para sua carreira!</h1>
+      <p class="hero__subtitle">Milhares de oportunidades esperando por você. Cadastre seu currículo e seja encontrado pelas melhores empresas do Pará.</p>
+      <div class="hero__actions">
+        <a href="#cadastro" class="btn btn--primary">Cadastrar Currículo</a>
+        <a href="#vagas" class="btn btn--ghost">Ver vagas abertas</a>
+      </div>
+    </div>
+
+    <div class="hero__panel" aria-hidden="true">
+      <div class="ticker">
+        <p class="ticker__label">Últimas vagas publicadas</p>
+        <ul class="ticker__list">
+          <li><span class="dot dot--remoto"></span>Desenvolvedor Web · Remoto</li>
+          <li><span class="dot dot--hibrido"></span>Analista de Sistemas · Híbrido</li>
+          <li><span class="dot dot--presencial"></span>Estagiário em TI · Presencial</li>
+          <li><span class="dot dot--remoto"></span>Designer UX · Remoto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VAGAS EM DESTAQUE ===== -->
+<section class="section" id="vagas">
+  <div class="container">
+    <span class="section__eyebrow">Vagas em destaque</span>
+    <h2 class="section__title">Oportunidades selecionadas para você</h2>
+
+    <div class="cards" id="cardsGrid">
+      <article class="card" data-area="tecnologia">
+        <div class="card__top">
+          <h3>Desenvolvedor Front-end</h3>
+          <span class="badge badge--remoto">Remoto</span>
+        </div>
+        <p class="card__company">Tech Solutions</p>
+        <p class="card__meta">📍 Belém &nbsp;·&nbsp; 💰 R$ 4.500</p>
+        <a href="#cadastro" class="btn btn--small">Candidatar-se</a>
+      </article>
+
+      <article class="card" data-area="tecnologia">
+        <div class="card__top">
+          <h3>Analista de Sistemas</h3>
+          <span class="badge badge--hibrido">Híbrido</span>
+        </div>
+        <p class="card__company">InfoTech</p>
+        <p class="card__meta">📍 Castanhal &nbsp;·&nbsp; 💰 R$ 5.200</p>
+        <a href="#cadastro" class="btn btn--small">Candidatar-se</a>
+      </article>
+
+      <article class="card" data-area="tecnologia">
+        <div class="card__top">
+          <h3>Técnico em Informática</h3>
+          <span class="badge badge--presencial">Presencial</span>
+        </div>
+        <p class="card__company">SoftDev</p>
+        <p class="card__meta">📍 Capitão Poço &nbsp;·&nbsp; 💰 R$ 1.800</p>
+        <a href="#cadastro" class="btn btn--small">Candidatar-se</a>
+      </article>
+
+      <article class="card" data-area="administrativo">
+        <div class="card__top">
+          <h3>Assistente Administrativo</h3>
+          <span class="badge badge--presencial">Presencial</span>
+        </div>
+        <p class="card__company">Grupo Amazônia</p>
+        <p class="card__meta">📍 Belém &nbsp;·&nbsp; 💰 R$ 2.100</p>
+        <a href="#cadastro" class="btn btn--small">Candidatar-se</a>
+      </article>
+
+      <article class="card" data-area="design">
+        <div class="card__top">
+          <h3>Designer Gráfico</h3>
+          <span class="badge badge--remoto">Remoto</span>
+        </div>
+        <p class="card__company">Criativa</p>
+        <p class="card__meta">📍 Belém &nbsp;·&nbsp; 💰 R$ 3.800</p>
+        <a href="#cadastro" class="btn btn--small">Candidatar-se</a>
+      </article>
+
+      <article class="card" data-area="tecnologia">
+        <div class="card__top">
+          <h3>Estágio em TI</h3>
+          <span class="badge badge--presencial">Presencial</span>
+        </div>
+        <p class="card__company">SoftDev</p>
+        <p class="card__meta">📍 Capitão Poço &nbsp;·&nbsp; 💰 R$ 1.200</p>
+        <a href="#cadastro" class="btn btn--small">Candidatar-se</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TABELA DE VAGAS + BUSCA ===== -->
+<section class="section section--alt" id="empresas">
+  <div class="container">
+    <span class="section__eyebrow">Todas as vagas</span>
+    <h2 class="section__title">Busque por área de atuação</h2>
+
+    <div class="search-bar">
+      <label for="buscaArea" class="sr-only">Buscar por área de atuação</label>
+      <input type="text" id="buscaArea" placeholder="Ex.: tecnologia, design, administrativo...">
+      <button type="button" id="btnLimparBusca" class="btn btn--ghost btn--small">Limpar</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="tabela-vagas" id="tabelaVagas">
+        <thead>
+          <tr>
+            <th>Cargo</th>
+            <th>Empresa</th>
+            <th>Cidade</th>
+            <th>Salário</th>
+            <th>Modalidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-area="tecnologia">
+            <td data-label="Cargo">Desenvolvedor Web</td>
+            <td data-label="Empresa">Tech Solutions</td>
+            <td data-label="Cidade">Belém</td>
+            <td data-label="Salário">R$ 4.500</td>
+            <td data-label="Modalidade"><span class="badge badge--remoto">Remoto</span></td>
+          </tr>
+          <tr data-area="tecnologia">
+            <td data-label="Cargo">Analista de Sistemas</td>
+            <td data-label="Empresa">InfoTech</td>
+            <td data-label="Cidade">Castanhal</td>
+            <td data-label="Salário">R$ 5.200</td>
+            <td data-label="Modalidade"><span class="badge badge--hibrido">Híbrido</span></td>
+          </tr>
+          <tr data-area="tecnologia">
+            <td data-label="Cargo">Estagiário TI</td>
+            <td data-label="Empresa">SoftDev</td>
+            <td data-label="Cidade">Capitão Poço</td>
+            <td data-label="Salário">R$ 1.200</td>
+            <td data-label="Modalidade"><span class="badge badge--presencial">Presencial</span></td>
+          </tr>
+          <tr data-area="design">
+            <td data-label="Cargo">Designer UX</td>
+            <td data-label="Empresa">Criativa</td>
+            <td data-label="Cidade">Belém</td>
+            <td data-label="Salário">R$ 3.800</td>
+            <td data-label="Modalidade"><span class="badge badge--remoto">Remoto</span></td>
+          </tr>
+          <tr data-area="administrativo">
+            <td data-label="Cargo">Assistente Administrativo</td>
+            <td data-label="Empresa">Grupo Amazônia</td>
+            <td data-label="Cidade">Belém</td>
+            <td data-label="Salário">R$ 2.100</td>
+            <td data-label="Modalidade"><span class="badge badge--presencial">Presencial</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-empty" id="tabelaVazia" hidden>Nenhuma vaga encontrada para essa área.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORMULÁRIO DE CADASTRO ===== -->
+<section class="section" id="cadastro">
+  <div class="container container--narrow">
+    <span class="section__eyebrow">Cadastro</span>
+    <h2 class="section__title">Envie seu currículo e concorra às vagas</h2>
+    <p class="section__desc">Preencha o formulário abaixo. Os campos marcados com * são obrigatórios.</p>
+
+    <form id="formCadastro" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo">
+          <span class="error-msg" id="err-nome"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" placeholder="voce@email.com">
+          <span class="error-msg" id="err-email"></span>
+        </div>
+
+        <div class="field">
+          <label for="telefone">Telefone *</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(91) 90000-0000">
+          <span class="error-msg" id="err-telefone"></span>
+        </div>
+
+        <div class="field">
+          <label for="cidade">Cidade *</label>
+          <input type="text" id="cidade" name="cidade" placeholder="Sua cidade">
+          <span class="error-msg" id="err-cidade"></span>
+        </div>
+
+        <div class="field">
+          <label for="cargo">Cargo de interesse *</label>
+          <select id="cargo" name="cargo">
+            <option value="">Selecione...</option>
+            <option value="Desenvolvedor Front-end">Desenvolvedor Front-end</option>
+            <option value="Analista de Sistemas">Analista de Sistemas</option>
+            <option value="Técnico em Informática">Técnico em Informática</option>
+            <option value="Assistente Administrativo">Assistente Administrativo</option>
+            <option value="Designer Gráfico">Designer Gráfico</option>
+            <option value="Estágio em TI">Estágio em TI</option>
+            <option value="Outro">Outro</option>
+          </select>
+          <span class="error-msg" id="err-cargo"></span>
+        </div>
+
+        <div class="field">
+          <label for="escolaridade">Escolaridade *</label>
+          <select id="escolaridade" name="escolaridade">
+            <option value="">Selecione...</option>
+            <option value="Ensino Médio">Ensino Médio</option>
+            <option value="Ensino Técnico">Ensino Técnico</option>
+            <option value="Ensino Superior Incompleto">Ensino Superior Incompleto</option>
+            <option value="Ensino Superior Completo">Ensino Superior Completo</option>
+            <option value="Pós-graduação">Pós-graduação</option>
+          </select>
+          <span class="error-msg" id="err-escolaridade"></span>
+        </div>
+
+        <div class="field field--full">
+          <label for="curriculo">Upload do currículo (opcional)</label>
+          <input type="file" id="curriculo" name="curriculo" accept=".pdf,.doc,.docx">
+        </div>
+
+        <div class="field field--full">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte um pouco sobre você (opcional)"></textarea>
+        </div>
+
+        <div class="field field--full field--checkbox">
+          <input type="checkbox" id="termos" name="termos">
+          <label for="termos">Aceito os termos e a política de privacidade *</label>
+          <span class="error-msg" id="err-termos"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full">Enviar Cadastro</button>
+
+      <p class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== DIFERENCIAIS ===== -->
+<section class="section section--dark">
+  <div class="container">
+    <span class="section__eyebrow">Diferenciais</span>
+    <h2 class="section__title">Por que usar a EmpregaJá?</h2>
+
+    <div class="diferenciais">
+      <div class="diferencial">
+        <span class="diferencial__icon">✔</span>
+        <p>Mais de 5.000 vagas</p>
+      </div>
+      <div class="diferencial">
+        <span class="diferencial__icon">✔</span>
+        <p>Cadastro gratuito</p>
+      </div>
+      <div class="diferencial">
+        <span class="diferencial__icon">✔</span>
+        <p>Empresas parceiras</p>
+      </div>
+      <div class="diferencial">
+        <span class="diferencial__icon">✔</span>
+        <p>Processo seletivo rápido</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section class="section">
+  <div class="container">
+    <span class="section__eyebrow">Depoimentos</span>
+    <h2 class="section__title">Quem já conseguiu, indica</h2>
+
+    <div class="depoimentos">
+      <blockquote class="depoimento">
+        <p>“Consegui meu primeiro emprego em apenas duas semanas!”</p>
+        <cite>— Maria Silva</cite>
+      </blockquote>
+      <blockquote class="depoimento">
+        <p>“Encontrei uma vaga híbrida perto de casa em poucos dias.”</p>
+        <cite>— João Pereira</cite>
+      </blockquote>
+      <blockquote class="depoimento">
+        <p>“O processo de candidatura é rápido e muito simples.”</p>
+        <cite>— Ana Costa</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RODAPÉ ===== -->
+<footer class="footer" id="contato">
+  <div class="container footer__inner">
+    <div>
+      <p class="logo logo--footer">Emprega<span>Já</span></p>
+      <p class="footer__text">Conectando talentos às melhores oportunidades do Pará.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contato</h4>
+      <p>📞 (91) 3000-0000</p>
+      <p>✉️ contato@empregaja.com.br</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Redes sociais</h4>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <p class="footer__copy">© 2026 EmpregaJá. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+// =====================================================================
+// EmpregaJá — script.js
+// 1) Navegação por hiperlink (menu mobile + link ativo ao rolar)
+// 2) Busca por área de atuação (filtra tabela de vagas)
+// 3) Validação do formulário de candidatura
+// =====================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ---------------------------------------------------------------
+     1. NAVEGAÇÃO — menu mobile (hambúrguer) e fechamento ao clicar
+        em um hiperlink do menu
+  --------------------------------------------------------------- */
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
+
+  if (navToggle && nav) {
+    navToggle.addEventListener('click', () => {
+      const aberto = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+
+    // Navegação por hiperlink: ao clicar em qualquer link do menu,
+    // rola suavemente até a seção e fecha o menu mobile
+    nav.querySelectorAll('a.nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Destaca no menu o link correspondente à seção visível (navegação)
+  const secoes = document.querySelectorAll('section[id], header[id]');
+  const links = document.querySelectorAll('.nav__link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        links.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+
+  secoes.forEach(sec => observer.observe(sec));
+
+  /* ---------------------------------------------------------------
+     2. BUSCA POR ÁREA DE ATUAÇÃO — filtra a tabela de vagas
+  --------------------------------------------------------------- */
+  const inputBusca = document.getElementById('buscaArea');
+  const btnLimpar = document.getElementById('btnLimparBusca');
+  const tabela = document.getElementById('tabelaVagas');
+  const linhasVagas = tabela ? Array.from(tabela.querySelectorAll('tbody tr')) : [];
+  const mensagemVazia = document.getElementById('tabelaVazia');
+
+  function filtrarVagas() {
+    const termo = inputBusca.value.trim().toLowerCase();
+    let visiveis = 0;
+
+    linhasVagas.forEach(linha => {
+      const area = (linha.dataset.area || '').toLowerCase();
+      const cargo = linha.children[0].textContent.toLowerCase();
+      const corresponde = termo === '' || area.includes(termo) || cargo.includes(termo);
+
+      linha.hidden = !corresponde;
+      if (corresponde) visiveis++;
+    });
+
+    if (mensagemVazia) mensagemVazia.hidden = visiveis !== 0;
+  }
+
+  if (inputBusca) {
+    inputBusca.addEventListener('input', filtrarVagas);
+  }
+  if (btnLimpar) {
+    btnLimpar.addEventListener('click', () => {
+      inputBusca.value = '';
+      filtrarVagas();
+      inputBusca.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     3. VALIDAÇÃO DO FORMULÁRIO DE CADASTRO
+  --------------------------------------------------------------- */
+  const form = document.getElementById('formCadastro');
+  const feedback = document.getElementById('formFeedback');
+
+  if (!form) return;
+
+  const campos = {
+    nome: document.getElementById('nome'),
+    email: document.getElementById('email'),
+    telefone: document.getElementById('telefone'),
+    cidade: document.getElementById('cidade'),
+    cargo: document.getElementById('cargo'),
+    escolaridade: document.getElementById('escolaridade'),
+    termos: document.getElementById('termos'),
+  };
+
+  function mostrarErro(campo, mensagem) {
+    const wrapper = campo.closest('.field');
+    const erroEl = document.getElementById(`err-${campo.id}`);
+    if (wrapper) wrapper.classList.add('invalid');
+    if (erroEl) erroEl.textContent = mensagem;
+  }
+
+  function limparErro(campo) {
+    const wrapper = campo.closest('.field');
+    const erroEl = document.getElementById(`err-${campo.id}`);
+    if (wrapper) wrapper.classList.remove('invalid');
+    if (erroEl) erroEl.textContent = '';
+  }
+
+  function validarNome() {
+    const valor = campos.nome.value.trim();
+    if (valor.length < 3) {
+      mostrarErro(campos.nome, 'Informe seu nome completo.');
+      return false;
+    }
+    if (!valor.includes(' ')) {
+      mostrarErro(campos.nome, 'Digite nome e sobrenome.');
+      return false;
+    }
+    limparErro(campos.nome);
+    return true;
+  }
+
+  function validarEmail() {
+    const valor = campos.email.value.trim();
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!regex.test(valor)) {
+      mostrarErro(campos.email, 'Digite um e-mail válido.');
+      return false;
+    }
+    limparErro(campos.email);
+    return true;
+  }
+
+  function validarTelefone() {
+    const digitos = campos.telefone.value.replace(/\D/g, '');
+    if (digitos.length < 10) {
+      mostrarErro(campos.telefone, 'Telefone precisa ter ao menos 10 dígitos (com DDD).');
+      return false;
+    }
+    limparErro(campos.telefone);
+    return true;
+  }
+
+  function validarCidade() {
+    if (campos.cidade.value.trim().length < 2) {
+      mostrarErro(campos.cidade, 'Informe sua cidade.');
+      return false;
+    }
+    limparErro(campos.cidade);
+    return true;
+  }
+
+  function validarCargo() {
+    if (campos.cargo.value === '') {
+      mostrarErro(campos.cargo, 'Selecione o cargo de interesse.');
+      return false;
+    }
+    limparErro(campos.cargo);
+    return true;
+  }
+
+  function validarEscolaridade() {
+    if (campos.escolaridade.value === '') {
+      mostrarErro(campos.escolaridade, 'Selecione sua escolaridade.');
+      return false;
+    }
+    limparErro(campos.escolaridade);
+    return true;
+  }
+
+  function validarTermos() {
+    if (!campos.termos.checked) {
+      mostrarErro(campos.termos, 'Você precisa aceitar os termos para continuar.');
+      return false;
+    }
+    limparErro(campos.termos);
+    return true;
+  }
+
+  // Validação em tempo real (ao sair do campo)
+  campos.nome.addEventListener('blur', validarNome);
+  campos.email.addEventListener('blur', validarEmail);
+  campos.telefone.addEventListener('blur', validarTelefone);
+  campos.cidade.addEventListener('blur', validarCidade);
+  campos.cargo.addEventListener('change', validarCargo);
+  campos.escolaridade.addEventListener('change', validarEscolaridade);
+  campos.termos.addEventListener('change', validarTermos);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const validacoes = [
+      validarNome(),
+      validarEmail(),
+      validarTelefone(),
+      validarCidade(),
+      validarCargo(),
+      validarEscolaridade(),
+      validarTermos(),
+    ];
+
+    const formularioValido = validacoes.every(Boolean);
+
+    feedback.classList.remove('success', 'error', 'show');
+
+    if (formularioValido) {
+      feedback.textContent = '✅ Cadastro enviado com sucesso!';
+      feedback.classList.add('success', 'show');
+      form.reset();
+      Object.values(campos).forEach(campo => {
+        if (campo) limparErro(campo);
+      });
+    } else {
+      feedback.textContent = '❌ Preencha todos os campos obrigatórios corretamente.';
+      feedback.classList.add('error', 'show');
+
+      // Leva o usuário até o primeiro campo com erro (navegação assistida)
+      const primeiroInvalido = form.querySelector('.field.invalid input, .field.invalid select');
+      if (primeiroInvalido) {
+        primeiroInvalido.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        primeiroInvalido.focus();
+      }
+    }
+  });
+});
+
+</script>
+</body>
+</html>
